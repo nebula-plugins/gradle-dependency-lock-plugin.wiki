@@ -89,6 +89,16 @@ configurations.all {
 }
 ```
 
+#### Selective dependency upgrades
+
+When selectively updating locks, this acts as a selective dependency _upgrade_. The [Gradle docs](https://docs.gradle.org/5.6.2/userguide/dependency_locking.html#selectively_updating_lock_state_entries) state "In this mode, the existing lock state is still used as input to resolution, filtering out the modules targeted by the update."
+
+What does this mean?
+
+If you had locked a single direct dependency `test:a:1.0.0` that brings in `other:b:5.0.0`, and you update to `test:a:1.1.0` that brings in _a lower version of a transitive dependency_ `other:b:4.5.0`, then your resolved dependencies will be `test:a:1.1.0` and the higher version `other:b:5.0.0`.
+
+If this is problematic, we recommend either resolving all dependencies rather than performing a selective dependency upgrade or forging a new path by updating a dependency and all of its transitives by name (_there is not a supported tool for this, and it is not a supported use case_).
+
 ## Dependency Lock Plugin usage with Core Gradle locks
 
 What is this plugin doing on top of core locks? A few things.
