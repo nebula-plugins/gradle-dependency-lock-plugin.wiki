@@ -35,12 +35,6 @@ Generate lock:
 2. `./gradlew test`
 3. if 2 passes `./gradlew commitLock`
 
-or
-
-1. `./gradlew generateLock`
-2. `./gradlew -PdependencyLock.useGeneratedLock=true test`
-3. `./gradlew saveLock commitLock`
-
 Update lock (the lock must still be saved/committed):
 
 * `./gradlew updateLock -PdependencyLock.updateDependencies=com.example:foo,com.example:bar`
@@ -117,12 +111,6 @@ resolution. Plugin checks for whether this is set to something that will resolve
 Allows the user to set if transitive dependencies should be included in the lock file.
 
     ./gradlew -PdependencyLock.includeTransitives=true <tasks>
-
-*dependencyLock.useGeneratedLock*
-
-Use generated lock files in the build directory instead of the locks in the project directories.
-
-    ./gradlew -PdependencyLock.useGeneratedLock=true <task>
 
 *dependencyLock.overrideFile*
 
