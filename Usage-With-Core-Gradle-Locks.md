@@ -26,6 +26,14 @@ and you will be migrated to [core Gradle locks](https://docs.gradle.org/current/
 
 These are not supported by core Gradle locks. You will need to delete the global lock and use project locks.
 
+> [!CAUTION]
+> Global Locks are not recommended. While Global Locks served a purpose in the past, they are not recommended for use.
+>
+> Instead of relying on in Global Locks for dependency consistency across a multi-project, we recommend using a
+> combination of
+> [Gradle's version catalogs](https://docs.gradle.org/current/userguide/platforms.html), [consistent dependency resolution](https://docs.gradle.org/current/userguide/resolution_strategy_tuning.html#resolution_consistency)
+> and project level locks.
+
 ## Using Core Gradle locks
 
 You can use gradle core locks by using the flags `--write-locks` and `--update-locks` with a comma separated list of dependencies to update, such as `group1:artifact1,group2:artifact2` along with a task to resolve all project configurations (such as those needed for a multi-project build).
