@@ -4,6 +4,6 @@
 2. Lock on release
     - When you're ready to cut that shiny new version of your software create a lock of your dependencies. You'll be able to recreate the exact state of your dependency graph if you ever need to reproduce a build.
 3. Deal with IDE issues
-    - Create a global lock with `generateGlobalLock` `saveGlobalLock`.
+    - Create a lock with `generateLock` `saveLock`.
     - Watch as you no longer have to deal with one subproject depend on an old version and mess up another's dependency graph
     - Stop WAR deployments from copying 2 different versions of a dependency into the directory.
